@@ -26,27 +26,59 @@ $('.preview').on('mouseenter mouseleave', function() {
 });
 
 
-    // 1. List your background image URLs in an array
-    var images = [
-        'animeCovers/holo.webp',
-		'animeCovers/dorothy.webp',
-		'animeCovers/bebopEd.webp',
-		'animeCovers/Ryoko.webp',
-		'animeCovers/turboGranny.webp',
-        
-    ];
+// 1. List your background image URLs
+var images = [
+    'animeCovers/holo.webp',
+    'animeCovers/aria.webp',
+    'animeCovers/dorothy.webp',
+    'animeCovers/bebopEd.webp',
+    'animeCovers/Ryoko.webp',
+    'animeCovers/turboGranny.webp'
+];
 
-    // 2. Pick a random index based on the array length
-    var randomIndex = Math.floor(Math.random() * images.length);
-    var selectedImage = images[randomIndex];
+// 2. Create a shuffled image deck
+var imageDeck = [];
 
-    // 3. Apply the random image to the target element
+function shuffleImages() {
+    imageDeck = [...images];
+
+    // Fisher-Yates shuffle
+    for (var i = imageDeck.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        [imageDeck[i], imageDeck[j]] =
+            [imageDeck[j], imageDeck[i]];
+    }
+}
+
+// 3. Pick the next image
+function getRandomImage() {
+    if (imageDeck.length === 0) {
+        shuffleImages();
+    }
+
+    return imageDeck.pop();
+}
+
+// 4. Apply the image
+function changeSplash() {
+    var selectedImage = getRandomImage();
+
     $('.splash').css({
         'background-image': 'url(' + selectedImage + ')',
         'background-size': 'contain',
         'background-position': 'center',
         'background-repeat': 'no-repeat'
     });
+}
+
+// Initial shuffle and display
+shuffleImages();
+changeSplash();
+
+// Connect to your refresh button
+$('#refresh').on('click', function() {
+    changeSplash();
+});
 
 
 });
@@ -99,7 +131,7 @@ margin-bottom:30px;
 .hide{display:none;}
 .show{display:block;}
 
-.splash{width:350px; height:400px; position:absolute; z-index:5000; right:0px; opacity:0; animation-name:hiya; animation-duration:5s; animation-delay:1.5s;}
+.splash{width:350px; height:400px; position:absolute; z-index:5000; right:0px; opacity:0; animation-name:hiya; animation-duration:5s; animation-delay:1.5s; }
 
 @keyframes hiya {
   0%   {right:0px; top:0px; opacity:.2;}
@@ -137,14 +169,14 @@ margin-bottom:30px;
 
 
 
-<p>Say friend, have you've given up on your ambitions, worried about AI ruling the world and the office, want to escape somewhere but there's nowhere to go, and the American dream gets further out of reach? Well, why not just settle for watching some Japanese cartoons?</p>
+<p>Reality bites. Hollywood blows. Sports are rigged. Religion is preachy. Politics is pointless and Vacations are expensive. Forget about it and just put on some Japanese cartoons.</p>
 
 <p> Take THAT, adulting! You can have your fancy mortgage, your high income tax brackets and your 401(k).
 
 
 
 </p>
-<p style="font-size:12px; font-style:italic;"><strong> Caution:</strong> Some of the previews may contain partial nudity and suggestive themes. PG-13 and Up. So if you come across this page: 警告しておきます</p>
+<p style="font-size:12px; font-style:italic;"><strong> Caution:</strong> Some of the previews may contain partial nudity and suggestive themes. PG-13 and Up. Viewer discretion advised. </p>
 
 <p style="font-size:10px;">Clips and previews are sourced from YouTube.</p>
 
@@ -242,24 +274,6 @@ margin-bottom:30px;
 <div class="poster"><img src="animeCovers/mg.png"></div>
 <div class="title">Interview with Monster Girls</div>
 <div class="preview"> <a href="https://www.youtube.com/watch?v=tEn9zlpfUlc" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
-</div>
-
-
-<div class="anime">
-<div class="ranking">👍👌</div>
-<div class="poster"><img src="animeCovers/klk.jpg"></div>
-<div class="title">Kill la Kill</div>
-<div class="preview"> <a href="https://www.youtube.com/watch?v=q5k2hDSuvbA" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
-<div class="ecchiBlock hide">&nbsp;</div>
-</div>
-
-
-<div class="anime">
-<div class="ranking">👍👍</div>
-<div class="poster"><img src="animeCovers/kono.jpg"></div>
-<div class="title">Kono Suba</div>
-<div class="preview"> <a href="https://www.youtube.com/watch?v=1wLSRWaInFM&t=2s" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
-<div class="ecchiBlock hide">&nbsp;</div>
 </div>
 
 
@@ -396,6 +410,51 @@ margin-bottom:30px;
 </div>
 
 
+<div class="anime">
+<div class="ranking">Disc</div>
+<div class="poster"><img src="animeCovers/ikki.webp"></div>
+<div class="title">Ikki Tousen</div>
+<div class="preview"> <a href="https://www.youtube.com/watch?v=_8o3p3sjlbw" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
+<div class="ecchiBlock hide">&nbsp;</div>
+</div>
+
+
+<div class="anime">
+<div class="ranking">Disc</div>
+<div class="poster"><img src="animeCovers/klk.jpg"></div>
+<div class="title">Kill la Kill</div>
+<div class="preview"> <a href="https://www.youtube.com/watch?v=q5k2hDSuvbA" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
+<div class="ecchiBlock hide">&nbsp;</div>
+</div>
+
+
+<div class="anime">
+<div class="ranking">Disc</div>
+<div class="poster"><img src="animeCovers/kono.jpg"></div>
+<div class="title">Kono Suba</div>
+<div class="preview"> <a href="https://www.youtube.com/watch?v=1wLSRWaInFM&t=2s" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
+<div class="ecchiBlock hide">&nbsp;</div>
+</div>
+
+
+<div class="anime">
+<div class="ranking">Disc</div>
+<div class="poster"><img src="animeCovers/nakaimo.webp"></div>
+<div class="title">Nakaimo</div>
+<div class="preview"> <a href="https://www.youtube.com/watch?v=0qHEnRsyu8c" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
+<div class="ecchiBlock hide">&nbsp;</div>
+</div>
+
+
+<div class="anime">
+<div class="ranking">Disc</div>
+<div class="poster"><img src="animeCovers/pleaseTeacher.jpg"></div>
+<div class="title">Please Teacher</div>
+<div class="preview"> <a href="https://www.youtube.com/watch?v=edAOr7fhjAI" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
+
+</div>
+
+
 
 <div class="anime">
 <div class="ranking">Disc</div>
@@ -404,6 +463,14 @@ margin-bottom:30px;
 <div class="preview"> <a href="https://www.youtube.com/watch?v=IOqZlvL_PDA" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
 </div>
 
+
+
+<div class="anime">
+<div class="ranking">Disc</div>
+<div class="poster"><img src="animeCovers/blacksmith.jpg"></div>
+<div class="title">Sacred Blacksmith</div>
+<div class="preview"> <a href="https://www.youtube.com/watch?v=SnOz4_S2CtI" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
+</div>
 
 
 
@@ -426,7 +493,7 @@ margin-bottom:30px;
 
 
 <div class="anime">
-<div class="ranking">S1: Disc</div>
+<div class="ranking">Disc</div>
 <div class="poster"><img src="animeCovers/spice.jpg"></div>
 <div class="title">Spice and Wolf</div>
 <div class="preview"> <a href="https://www.youtube.com/watch?v=PoRU5LlcR54" target="_blank" alt="Play Preview">&#9654; Preview</a></div>
